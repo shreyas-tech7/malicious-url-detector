@@ -26,7 +26,7 @@ It never fetches the submitted URL and never takes a file upload.
 - Build, lint and typecheck pass. 123 Python unit tests pass.
 - Last production deploy on Vercel: 2026-09-29. A preview build on 2026-10-19 failed.
 - The Supabase variables on Vercel point to no project in the current Supabase org. The app runs without Supabase (local rate limit, no logging).
-- 17 open Dependabot PRs. See the cleanup PR and RESULT.md for the merge or close list.
+- 17 open Dependabot PRs. See the cleanup PR description for the merge or close list.
 
 ## Next work
 

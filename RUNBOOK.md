@@ -38,6 +38,6 @@ In git, revert the bad merge commit on `main` and push.
 ## Common errors
 
 - `/scan` returns 401 HTML: the gateway called a protected deployment URL. See SECURITY.md, Host header finding.
-- `/scan` returns 429: the rate limit was hit. Through the gateway all users share the gateway function IP bucket. See RESULT notes.
+- `/scan` returns 429: the rate limit was hit. Through the gateway all users share the gateway function IP bucket. A per user limit needs the real client IP forwarded by the gateway.
 - Build fails on bundle size: the Python bundle is near the Vercel 250 MB limit. Run the bundle size script.
 - Model fails to load: scikit-learn or numpy versions differ between `api/` and `ml/` requirements.
