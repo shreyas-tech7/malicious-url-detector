@@ -6,6 +6,16 @@ the spec.
 
 ---
 
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR
+- Why: Every repo gets the same agent rules, runbook, secret scan and CI checks. Production audit had one critical and one high advisory.
+- Options we skipped: Merging the open Dependabot PRs one by one (several split pins the model needs to keep together). Rewriting the phase log into the D-00X format (it would lose history).
+- Undo cost: Revert the merge commit
+
+---
+
 ## Phase 0 — Repo & scaffolding
 
 **Package name ≠ directory name.** The working directory is
