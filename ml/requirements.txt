@@ -7,7 +7,7 @@
 
 scikit-learn==1.9.0
 numpy==2.5.1
-scipy==1.17.1
+scipy==1.18.0
 pandas==3.0.5
 joblib==1.5.3
 tldextract==5.3.1
