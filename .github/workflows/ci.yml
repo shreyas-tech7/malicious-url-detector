@@ -16,6 +16,35 @@ on:
   workflow_dispatch:
 
 jobs:
+  hygiene:
+    name: Required files and secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Required files exist
+        run: |
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md .env.example .gitignore; do
+            if [ ! -f "$f" ]; then echo "Missing: $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: No .env file committed
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "These env files are committed:"; echo "$bad"; exit 1; fi
+          echo "No env files committed."
+
+      - name: Secret scan (gitleaks)
+        env:
+          GITLEAKS_VERSION: 8.21.2
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks detect --source . --redact --verbose --exit-code 1
+
   python:
     name: Python tests
     runs-on: ubuntu-latest
@@ -73,6 +102,12 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Production dependency audit
         # Fails on high or critical. Moderates are surfaced but do not block,

@@ -195,6 +195,10 @@ Full log in **[`DECISIONS.md`](DECISIONS.md)**. The most consequential choices:
 ├── DATA_SOURCES.md            Dataset provenance, terms of use, and sampling methodology
 ├── DECISIONS.md               Engineering log of architectural and ML decisions
 ├── LICENSE                    MIT License
+├── AGENTS.md                  Rules and commands for AI coding agents
+├── CLAUDE.md                  Points Claude Code at AGENTS.md
+├── PROJECT_CONTEXT.md         Short purpose, stack and current state
+├── RUNBOOK.md                 Start, deploy, roll back, health checks, key rotation
 ├── api/
 │   ├── index.py               FastAPI serverless function (/api/predict, /api/check-file, /api/health)
 │   └── requirements.txt       Pinned runtime dependencies for Vercel Python Function
@@ -218,6 +222,29 @@ Full log in **[`DECISIONS.md`](DECISIONS.md)**. The most consequential choices:
 ```
 
 ---
+
+## Status
+
+Maintained. Last production deploy on Vercel was 2026-09-29. The app runs without Supabase. In that mode it uses an in-memory rate limit and keeps no prediction log.
+
+## Deploy
+
+Vercel builds `main` on every push. `vercel.json` sets the Python function timeout, the security headers and a daily cron for `/api/refresh-hashes`. See RUNBOOK.md for rollback and key rotation.
+
+## Environment variables
+
+Names only. Values live in Vercel and in a local `.env.local` that git ignores. See `.env.example` for one line on each.
+
+- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+- `IP_HASH_SALT`, `CRON_SECRET`
+- `INFERENCE_BASE_URL`, `PREDICT_THRESHOLD`, `RATE_LIMIT_PER_MINUTE`, `UNCERTAIN_LOW`, `UNCERTAIN_HIGH`
+- `URLHAUS_AUTH_KEY`, `GITHUB_TOKEN` (training only), `LIVE_BASE_URL` (live tests only)
+
+## Known issues
+
+- Through the `/scan` gateway, the Python function sees the gateway's IP, not the visitor's. All gateway users share one rate limit bucket per function IP.
+- The Supabase variables on Vercel point to a project that no longer exists in the current org.
+- Dependabot PRs that bump numpy, scipy or joblib in only one requirements file must not be merged alone. The model needs matching pins.
 
 ## License
 
