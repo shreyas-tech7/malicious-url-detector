@@ -10,7 +10,7 @@
 # or, worse, loads and scores subtly wrong.
 
 fastapi==0.165.1
-scikit-learn==1.9.0
+scikit-learn==1.9.1
 numpy==2.5.5
 scipy==1.18.1
 joblib==1.6.0
