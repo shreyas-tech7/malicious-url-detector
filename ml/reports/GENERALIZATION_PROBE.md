@@ -26,11 +26,11 @@ It is a small, non-random sample. It is a smoke test for distribution shift, **n
 
 | Score | Verdict | URL |
 |---|---|---|
-| 0.563 | **FALSE POSITIVE** | `https://github.com/python/cpython/blob/main/Lib/json/decoder.py` |
-| 0.396 | ok | `https://github.com/scikit-learn/scikit-learn/blob/main/README.rst` |
+| 0.557 | **FALSE POSITIVE** | `https://github.com/python/cpython/blob/main/Lib/json/decoder.py` |
+| 0.390 | ok | `https://github.com/scikit-learn/scikit-learn/blob/main/README.rst` |
 | 0.141 | ok | `https://bitbucket.org/someteam/somerepo/src/master/setup.cfg` |
 | 0.140 | ok | `https://raw.githubusercontent.com/openphish/public_feed/main/feed.txt` |
-| 0.037 | ok | `https://gitlab.com/gitlab-org/gitlab/-/blob/master/README.md` |
+| 0.036 | ok | `https://gitlab.com/gitlab-org/gitlab/-/blob/master/README.md` |
 
 ### documentation — 0/4 flagged
 
@@ -58,7 +58,7 @@ It is a small, non-random sample. It is a smoke test for distribution shift, **n
 | 0.652 | **FALSE POSITIVE** | `https://www.tandoori-palace.co.uk/menu/starters.php` |
 | 0.497 | ok | `http://www.museum-of-local-history.org/exhibits/index.php?section=3` |
 | 0.065 | ok | `http://www.parish-council.gov.uk/minutes/2019/march.php?id=44` |
-| 0.031 | ok | `http://www.vedamsbooks.com/no24331.htm` |
+| 0.029 | ok | `http://www.vedamsbooks.com/no24331.htm` |
 | 0.000 | ok | `https://www.doctrine.usmc.mil/aspweb/historical.asp` |
 | 0.000 | ok | `https://library.university.edu/search/results.jsp?query=entropy&page=2` |
 
