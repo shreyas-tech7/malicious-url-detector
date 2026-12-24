@@ -365,7 +365,7 @@
       "recall": 0.8295479362306181,
       "tpr": 0.8295479362306181,
       "fpr": 0.023954953235350258,
-      "flagged": 7848,
+      "flagged": 7888,
       "accuracy": 0.9077205133428397,
       "f1": 0.8934493708103022,
       "confusion": {
@@ -829,7 +829,7 @@
       {
         "url": "https://mj-api.kun-ai.com/blog/from-blocky-to-brilliant-improving-video-quality-on-discord-go-live-on-amd-gpus",
         "proba": 0.002,
-        "live_proba": 0.0019,
+        "live_proba": 0.0018,
         "top_features": [
           {
             "feature": "path_length",
@@ -839,7 +839,7 @@
           {
             "feature": "tld",
             "value": 0.0,
-            "contribution": -5.8455
+            "contribution": -5.8721
           },
           {
             "feature": "hyphen_count",
@@ -851,7 +851,7 @@
       {
         "url": "https://mj-api.kun-ai.com/blog/discord-github-help-make-online-hackathons-easier-for-everyone",
         "proba": 0.003,
-        "live_proba": 0.0026,
+        "live_proba": 0.0025,
         "top_features": [
           {
             "feature": "path_length",
@@ -861,7 +861,7 @@
           {
             "feature": "tld",
             "value": 0.0,
-            "contribution": -5.717
+            "contribution": -5.7436
           },
           {
             "feature": "hyphen_count",
