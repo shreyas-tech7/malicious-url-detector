@@ -365,7 +365,7 @@
       "recall": 0.8295479362306181,
       "tpr": 0.8295479362306181,
       "fpr": 0.023954953235350258,
-      "flagged": 7888,
+      "flagged": 7848,
       "accuracy": 0.9077205133428397,
       "f1": 0.8934493708103022,
       "confusion": {
@@ -829,7 +829,7 @@
       {
         "url": "https://mj-api.kun-ai.com/blog/from-blocky-to-brilliant-improving-video-quality-on-discord-go-live-on-amd-gpus",
         "proba": 0.002,
-        "live_proba": 0.0018,
+        "live_proba": 0.0019,
         "top_features": [
           {
             "feature": "path_length",
