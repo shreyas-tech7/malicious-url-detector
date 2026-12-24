@@ -839,7 +839,7 @@
           {
             "feature": "tld",
             "value": 0.0,
-            "contribution": -5.8455
+            "contribution": -5.8721
           },
           {
             "feature": "hyphen_count",
@@ -851,7 +851,7 @@
       {
         "url": "https://mj-api.kun-ai.com/blog/discord-github-help-make-online-hackathons-easier-for-everyone",
         "proba": 0.003,
-        "live_proba": 0.0026,
+        "live_proba": 0.0025,
         "top_features": [
           {
             "feature": "path_length",
@@ -861,7 +861,7 @@
           {
             "feature": "tld",
             "value": 0.0,
-            "contribution": -5.717
+            "contribution": -5.7436
           },
           {
             "feature": "hyphen_count",

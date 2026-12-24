@@ -7,11 +7,11 @@
     "code hosting (file paths with extensions)": [
       {
         "url": "https://github.com/scikit-learn/scikit-learn/blob/main/README.rst",
-        "score": 0.39579278519705063
+        "score": 0.3898005800001824
       },
       {
         "url": "https://github.com/python/cpython/blob/main/Lib/json/decoder.py",
-        "score": 0.5629287100346206
+        "score": 0.5567377043440563
       },
       {
         "url": "https://raw.githubusercontent.com/openphish/public_feed/main/feed.txt",
@@ -19,7 +19,7 @@
       },
       {
         "url": "https://gitlab.com/gitlab-org/gitlab/-/blob/master/README.md",
-        "score": 0.036530015709780754
+        "score": 0.03565598063012838
       },
       {
         "url": "https://bitbucket.org/someteam/somerepo/src/master/setup.cfg",
@@ -73,7 +73,7 @@
       },
       {
         "url": "http://www.vedamsbooks.com/no24331.htm",
-        "score": 0.030779679090329044
+        "score": 0.02901364748143689
       },
       {
         "url": "https://www.tandoori-palace.co.uk/menu/starters.php",

@@ -179,8 +179,8 @@ Missed malicious URLs (lowest scored):
 - `https://promocaodiasdopais.myshopify.com/products/cozinha-suspensa-65cm-escorredor-de-loucas-copos-talheres-organizador-` — 0.002 — top drivers: tld=0.0 (-5.62 log-odds), path_length=80.0 (-5.00 log-odds), url_length=120.0 (-1.91 log-odds)
 - `https://dhlexpress.ee/en/terms-and-conditions-2/volumetric-weight-calculator/` — 0.002 — top drivers: tld=73.0 (-5.81 log-odds), path_length=56.0 (-5.77 log-odds), path_depth=3.0 (+1.63 log-odds)
 - `https://www.betaspace.dev/am/paiement.php/` — 0.002 — top drivers: tld=6.0 (-7.67 log-odds), longest_token_length=9.0 (-0.77 log-odds), url_entropy=3.8128 (+0.40 log-odds)
-- `https://mj-api.kun-ai.com/blog/from-blocky-to-brilliant-improving-video-quality-on-discord-go-live-on-amd-gpus` — 0.002 — top drivers: path_length=85.0 (-6.92 log-odds), tld=0.0 (-5.85 log-odds), hyphen_count=2.0 (+1.65 log-odds)
-- `https://mj-api.kun-ai.com/blog/discord-github-help-make-online-hackathons-easier-for-everyone` — 0.003 — top drivers: path_length=68.0 (-6.55 log-odds), tld=0.0 (-5.72 log-odds), hyphen_count=2.0 (+1.75 log-odds)
+- `https://mj-api.kun-ai.com/blog/from-blocky-to-brilliant-improving-video-quality-on-discord-go-live-on-amd-gpus` — 0.002 — top drivers: path_length=85.0 (-6.92 log-odds), tld=0.0 (-5.87 log-odds), hyphen_count=2.0 (+1.65 log-odds)
+- `https://mj-api.kun-ai.com/blog/discord-github-help-make-online-hackathons-easier-for-everyone` — 0.003 — top drivers: path_length=68.0 (-6.55 log-odds), tld=0.0 (-5.74 log-odds), hyphen_count=2.0 (+1.75 log-odds)
 - `https://dhlexpress.ee/en/starter-hub/additional-service-options/` — 0.003 — top drivers: path_length=43.0 (-4.94 log-odds), tld=73.0 (-4.10 log-odds), path_depth=3.0 (+1.92 log-odds)
 
 ## Limitations

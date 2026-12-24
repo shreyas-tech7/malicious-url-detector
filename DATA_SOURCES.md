@@ -151,5 +151,6 @@ Each fetcher records its endpoint, timestamp, row count and licence into
 This repository does **not** redistribute any source dataset. `ml/data/` is
 gitignored; only the acquisition scripts and the manifest are committed. The
 one derived artefact that is committed is
-`ml/artifacts/known_bad_hashes.csv.gz` — 119,226 SHA-256/MD5 hashes from
-URLhaus, which is CC0 and therefore freely redistributable.
+`ml/artifacts/known_bad_hashes.csv.gz` — 200,000 rows with 119,226 unique
+SHA-256 hashes and 119,226 unique MD5 hashes from URLhaus, which is CC0 and
+therefore freely redistributable.

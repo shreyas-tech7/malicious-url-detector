@@ -24,7 +24,7 @@ In git, revert the bad merge commit on `main` and push.
 ## Check health
 
 - `GET /api/health` returns model status, `supabase_configured` and `fetches_submitted_urls: false`.
-- `POST /scan` with `{"url": "https://example.com"}` returns a verdict.
+- `POST /scan` with `{"url": "https://github.com/python/cpython"}` returns a verdict.
 - CI job "Live deployment checks" runs `ml/tests/test_live_deployment.py` after each push to `main`.
 
 ## Rotate a key (owner steps)

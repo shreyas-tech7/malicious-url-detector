@@ -6,14 +6,15 @@
 # agree on the majors or unpickling can fail or silently misbehave.
 
 scikit-learn==1.9.0
-numpy==2.5.1
-scipy==1.18.0
+numpy==2.5.5
+scipy==1.18.1
 pandas==3.0.5
-joblib==1.5.3
-tldextract==5.3.1
+joblib==1.6.0
+tldextract==5.4.0
 requests==2.34.2
 
 # dev / test / reporting
 pytest==9.1.1
 python-dotenv==1.2.2
 matplotlib==3.11.2
+uvicorn==0.58.0
