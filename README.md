@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-malicious--url--detector--bice.vercel.app-10b981)](https://malicious-url-detector-bice.vercel.app)
 
-A gradient-boosted classifier that detects malicious and phishing URLs from the URL string alone, paired with a browser-side file-signature and magic-byte checker backed by URLhaus hashes.
+A gradient-boosted classifier that detects malicious and phishing URLs from the URL string alone, paired with a browser-side file-signature and magic-byte checker backed by URLhaus hashes. It is for security students, reviewers and researchers who want a small, complete example of a machine learning pipeline from data collection to a live web app.
 
 **Live demo:** <https://malicious-url-detector-bice.vercel.app>
 
@@ -16,17 +16,28 @@ Companion docs: **[MODEL_CARD.md](MODEL_CARD.md)** · **[EVALUATION.md](ml/repor
 
 ---
 
-## Quickstart
+## Quick Start
 
-### 1. Install dependencies and run tests
+### Prerequisites
+
+- Python 3.12 (the version CI and the Vercel function use)
+- Node.js 22 or later and npm (CI uses Node 22)
+- git
+
+### 1. Install dependencies and run the tests
 
 ```bash
 python3 -m venv ml/.venv
 ml/.venv/bin/pip install --upgrade pip
 ml/.venv/bin/pip install -r ml/requirements.txt -r api/requirements.txt httpx
+npm ci
+ml/.venv/bin/python -m pytest ml/tests -q --ignore=ml/tests/test_live_deployment.py
+```
 
-# Run unit and API tests (feature extraction, signatures, inference, privacy guards)
-ml/.venv/bin/pytest ml/tests --ignore=ml/tests/test_live_deployment.py -q
+The last command prints (timings vary):
+
+```
+123 passed, 2 warnings in 10.44s
 ```
 
 ### 2. Reproduce evaluation metrics, reports, and charts
@@ -46,8 +57,20 @@ ml/.venv/bin/python ml/evaluate.py
 ml/.venv/bin/uvicorn api.index:app --host 0.0.0.0 --port 8000
 
 # Terminal 2 — Next.js gateway + UI on port 3000
-npm ci
 npm run dev
+```
+
+The last command prints (the Network line shows your local IP):
+
+```
+> malicious-url-detector@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.90.38.28:3000
+✓ Ready in 685ms
+✓ Running next.config.mjs took 36ms
 ```
 
 Every environment variable in `.env.example` is optional. With none set, the app scores URLs with the committed model bundle (`ml/artifacts/model.joblib`), checks file hashes against the committed local URLhaus snapshot (`ml/artifacts/known_bad_hashes.csv.gz`), and uses in-memory rate limiting.
@@ -104,7 +127,7 @@ flowchart TB
     Feeds["Malicious Feeds\n• URLhaus CSV (20.5k)\n• OpenPhish git history (184.9k)\n\nBenign Deep-URL Feeds\n• Hacker News Algolia (70.3k)\n• Wikipedia exturlusage (14.3k)\n• Common Crawl CDX (33)"]
     Build["ml/build_dataset.py\n• Exact URL dedupe (290.2k)\n• Cap 25 URLs / (eTLD+1, label)\n• Domain-level class balance\n→ 97,416 URLs / 52,294 domains"]
     Split["ml/train.py + ml/evaluate.py\n• GroupShuffleSplit on eTLD+1\n  Train: 77,780 URLs (41,835 domains)\n  Test: 19,636 URLs (10,459 domains)\n• HistGradientBoostingClassifier\n• Train medians for log-odds occlusion"]
-    HashFeed["ml/build_hashfeed.py\n• Streams 775 MB URLhaus ZIP\n→ known_bad_hashes.csv.gz\n  (119,226 SHA-256/MD5 hashes)"]
+    HashFeed["ml/build_hashfeed.py\n• Streams 775 MB URLhaus ZIP\n→ known_bad_hashes.csv.gz\n  (200,000 rows; 119,226 unique\n   SHA-256 and 119,226 unique MD5 hashes)"]
 
     Feeds --> Build --> Split
   end
@@ -225,7 +248,7 @@ Full log in **[`DECISIONS.md`](DECISIONS.md)**. The most consequential choices:
 
 ## Status
 
-Maintained. Last production deploy on Vercel was 2026-09-29. The app runs without Supabase. In that mode it uses an in-memory rate limit and keeps no prediction log.
+Maintained. The app runs without Supabase. In that mode it uses an in-memory rate limit and keeps no prediction log.
 
 ## Deploy
 
