@@ -15,5 +15,5 @@ requests==2.34.2
 
 # dev / test / reporting
 pytest==9.1.1
-python-dotenv==1.2.2
+python-dotenv==1.2.5
 matplotlib==3.11.2
